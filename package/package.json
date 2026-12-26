@@ -1,0 +1,25 @@
+{
+  "name": "botkin",
+  "version": "0.1.0",
+  "description": "Animated bot avatars for React. 250 characters that idle, listen, think and speak, in 3D or flat.",
+  "keywords": ["react", "avatar", "bot", "chatbot", "ai", "agent", "mascot", "animation", "threejs", "svg"],
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": ["dist", "images"],
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./3d": { "types": "./dist/3d.d.ts", "default": "./dist/3d.js" },
+    "./images/*": "./images/*",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "prepack": "node build.mjs"
+  },
+  "dependencies": {
+    "three": ">=0.188.0 <1"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  }
+}
