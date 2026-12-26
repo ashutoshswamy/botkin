@@ -78,13 +78,13 @@ export function Studio({ sources, snippets }: { sources: Sources; snippets: Snip
         <div className="flex items-center gap-1">
           {past.length > 0 && (
             <button className="quiet" onClick={() => { setBot(past[past.length - 1]); setPast(past.slice(0, -1)); }}>
-              <ArrowCounterClockwiseIcon size={18} weight="bold" /> Undo
+              <ArrowCounterClockwiseIcon size={18} weight="bold" /> <span>Undo</span>
             </button>
           )}
           <Link className="quiet" href="/docs">Docs</Link>
-          <button className="quiet" onClick={shuffle}><ShuffleIcon size={18} weight="bold" /> Shuffle</button>
+          <button className="quiet" onClick={shuffle}><ShuffleIcon size={18} weight="bold" /> <span>Shuffle</span></button>
           <button className="quiet" onClick={() => attempt("Link copied", () => navigator.clipboard.writeText(`${location.origin}${location.pathname}#${toHash(bot)}`))}>
-            <LinkSimpleIcon size={18} weight="bold" /> Copy link
+            <LinkSimpleIcon size={18} weight="bold" /> <span>Copy link</span>
           </button>
         </div>
       </header>

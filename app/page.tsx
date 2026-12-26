@@ -4,6 +4,7 @@ import { Compare, Greeter, Sleepers, States } from "@/components/landing";
 import { AVATAR_PAGE, CAST, COLLECTIONS, toHash } from "@/lib/cast";
 import { FlatBot } from "@/lib/flat-bot";
 import { highlight } from "@/lib/highlight";
+import { SITE } from "@/lib/site";
 
 const SNIPPET = `import { useChat } from "@ai-sdk/react";
 import { Bot } from "botkin";
@@ -19,6 +20,19 @@ export function Assistant() {
   const { status } = useChat();
   return <Bot name="Pip" state={STATE[status]} />;
 }`;
+
+const ABOUT = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Botkin",
+  url: SITE,
+  image: `${SITE}/opengraph-image.png`,
+  description: `${CAST.length} animated bot avatars for React, in 3D and flat.`,
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "Any",
+  license: "https://opensource.org/license/mit",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+};
 
 const FORMATS = [
   ["React component", "All 250 bots, in 3D and flat, from one install."],
@@ -41,6 +55,7 @@ export default async function Home() {
         <Link href="/studio" className="primary cta">Open studio</Link>
       </header>
 
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ABOUT) }} />
       <main>
         <section className="hero page">
           <div className="pitch">

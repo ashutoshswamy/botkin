@@ -1,66 +1,129 @@
 # Botkin
 
-Animated bot avatars for React apps. Pick one of 250, or design your own, and see it idle, listen, think, speak, finish, fail and sleep. Every bot comes in 3D and flat, as one file you copy into your project.
+![The word Botkin with a pink bot in a party hat as the letter o](app/opengraph-image.png)
 
-The user guide (props, states, image links, troubleshooting) is the `/docs` page of the site.
+Animated bot avatars for React. 250 characters that idle, listen, think, speak, finish, fail and sleep, in 3D or flat.
 
-## Run it
+[Browse the bots](https://botkin.ashutoshswamy.in/#collections) | [Design your own](https://botkin.ashutoshswamy.in/studio) | [Docs](https://botkin.ashutoshswamy.in/docs)
 
-    npm install
-    npm run dev      # http://localhost:3000
-    npm test
-    npm run lint
-    npm run build && npm start
+## Install
 
-## Pages
+```bash
+npm i botkin
+```
 
-| Address | What it is |
+One install brings the flat bots, the 3D bots and every picture file. It works with React 18 or newer.
+
+## Show a bot
+
+```tsx
+import { Bot } from "botkin";
+
+<Bot name="Lily" state="thinking" size={96} />
+```
+
+For 3D, change the import. The props stay the same.
+
+```tsx
+import { Bot } from "botkin/3d";
+```
+
+Each 3D bot uses one WebGL context, and browsers allow about 16 on a page. Use the flat bot in lists.
+
+## Connect it to your agent
+
+Pass the bot whatever your agent is doing. With the AI SDK:
+
+```tsx
+import { useChat } from "@ai-sdk/react";
+import { Bot } from "botkin";
+
+const STATE = {
+  ready: "idle",
+  submitted: "thinking",
+  streaming: "speaking",
+  error: "error",
+} as const;
+
+export function Assistant() {
+  const { status } = useChat();
+  return <Bot name="Pip" state={STATE[status]} />;
+}
+```
+
+| State | Use it when |
 |---|---|
-| `/` | Landing page |
-| `/docs` | User guide |
-| `/collections/[slug]` | Browse a collection and copy or download it |
-| `/collections/[slug]/download` | ZIP of the collection: two components and 350 SVGs |
-| `/avatars/[collection]/[name].svg?state=thinking` | One still picture |
-| `/studio` | Editor. The address holds the bot, so any address is a share link |
+| `idle` | Nothing is happening |
+| `listening` | The user is typing or speaking |
+| `thinking` | A request is sent and no answer has arrived |
+| `speaking` | The answer is streaming or being read aloud |
+| `done` | The task finished |
+| `error` | Something failed |
+| `asleep` | The bot has been inactive for a while |
 
-## Code
+## Props
 
-| File | What it does |
+| Prop | Type | Default | What it does |
+|---|---|---|---|
+| `name` | `BotName` | | One of the 250 bots |
+| `config` | `Partial<BotConfig>` | | Your own bot. Use it instead of `name` |
+| `state` | `BotState` | `"idle"` | One of the seven states above |
+| `size` | `number` | `96` | Width and height in pixels |
+| `follow` | `boolean` | `true` | Head and eyes follow the pointer |
+| `offset` | `number` | `0` | Seconds to shift the loop, so several bots do not move in unison |
+| `label` | `string` | name and state | Text for screen readers. `""` hides the bot from them |
+| `className` | `string` | | Added to the wrapper |
+
+## Choose a bot
+
+There are five collections of fifty:
+
+| Collection | Style |
 |---|---|
-| `lib/bot.ts` | Shapes, motion (`poseAt`) and flat drawing. Has no imports, because it is pasted into exported components |
-| `lib/flat-bot.tsx`, `lib/bot-3d.tsx` | The two renderers. Also exported as they are |
-| `lib/collections.ts` | The five collections, fifty bots each |
-| `lib/cast.ts` | Colours, share links and component export |
-| `lib/pack.ts` | The ZIP |
-| `lib/export.ts` | SVG, PNG and video in the browser |
-| `lib/highlight.ts` | Shiki. Runs on the server only |
-| `components/` | Landing sections, collection picker, studio, code block |
+| [Regulars](https://botkin.ashutoshswamy.in/collections/regulars) | Friendly shapes for any app |
+| [Slants](https://botkin.ashutoshswamy.in/collections/slants) | One solid shape, two sharp eyes |
+| [Dots](https://botkin.ashutoshswamy.in/collections/dots) | Round, bubbly and often dressed up |
+| [Pixels](https://botkin.ashutoshswamy.in/collections/pixels) | Drawn on a 16 by 16 grid |
+| [Critters](https://botkin.ashutoshswamy.in/collections/critters) | Ears, beaks and tentacles |
 
-## The npm package
+Names are typed, so your editor suggests them.
 
-`package/` holds the `botkin` package. It is compiled from the same files in `lib/`, so a new bot or state is in the next build by itself.
+## Make your own
 
-    npm run build:package        # writes package/dist and package/images
-    cd package && npm publish    # builds first, then publishes
+Design one in the [studio](https://botkin.ashutoshswamy.in/studio) and copy the code, or write the config yourself:
 
-Raise `version` in `package/package.json` before each release. `npm test` builds the package and renders from it.
+```tsx
+<Bot config={{ body: "frog", eyes: "wide", extra: "hat", color: "#f7a8b8", accent: "#c92f5a" }} />
+```
 
-## Common changes
+Colours are written into SVG markup as they are. If they come from your users, check that each one is a hex colour first.
 
-**Change or replace a bot.** Edit its line in `lib/collections.ts`. Collections must stay the same size and names must be unique. A bot must also stand out from the avatar background. `npm test` checks all three.
+## Use the pictures without React
 
-**Add a body.** Add its name to `BODIES` in `lib/bot.ts` and its shape to `anatomy`. For a pixel body, use `PIXEL_BODIES` and `SPRITES`. The studio, the docs and the tests pick it up.
+Every bot is also an SVG in each state, at `images/<state>/<name>.svg`, in lower case.
 
-**Add a state.** Add it to `STATES` and `poseAt` in `lib/bot.ts`, then to `PAGES` and `STATE_COPY` in `lib/cast.ts` and `WHEN` in `app/docs/page.tsx`. Its motion must end where it starts.
+```html
+<img src="https://cdn.jsdelivr.net/npm/botkin/images/thinking/lily.svg" alt="Lily" width="96" height="96" />
+```
 
-**Show code on a page.** Call `highlight()` in a server component and pass the result to `CodeBlock`. For an example that changes as the user clicks, put a capital word such as `NAME` in it and pass the value in `fill`.
+Or copy them all into your project:
 
-## Before you publish
+```bash
+cp -r node_modules/botkin/images public/bots
+```
 
-Image links work for other people only when the site is hosted publicly.
+You can also download a whole collection as a ZIP from its page, or export a single bot as SVG, PNG or video from the studio.
+
+## Work with the data
+
+```ts
+import { bots, collections, states, toSvg } from "botkin";
+
+collections[0].bots;          // names in the first collection
+bots.Lily;                    // the config behind a name
+toSvg("Lily", "thinking");    // SVG markup, also on a server
+```
 
 ## Licence
 
-MIT. The root `LICENSE` is copied into every ZIP and into the npm package.
-
-See `DESIGN.md` for the visual rules.
+[MIT](LICENSE)
