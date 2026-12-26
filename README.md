@@ -4,7 +4,7 @@
 
 Animated bot avatars for React. 250 characters that idle, listen, think, speak, finish, fail and sleep, in 3D or flat.
 
-[Browse the bots](https://botkin.ashutoshswamy.in/#collections) | [Design your own](https://botkin.ashutoshswamy.in/studio) | [Docs](https://botkin.ashutoshswamy.in/docs)
+[Browse the bots](https://botkin.ashutoshswamy.in/#collections) | [Design your own](https://botkin.ashutoshswamy.in/studio) | [Docs](https://botkin.ashutoshswamy.in/docs) | [npm](https://www.npmjs.com/package/botkin)
 
 ## Install
 
@@ -123,6 +123,10 @@ collections[0].bots;          // names in the first collection
 bots.Lily;                    // the config behind a name
 toSvg("Lily", "thinking");    // SVG markup, also on a server
 ```
+
+## Help
+
+Found a bug or want a new bot? [Open an issue](https://github.com/ashutoshswamy/botkin/issues).
 
 ## Licence
 

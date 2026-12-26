@@ -25,6 +25,12 @@ try {
 
 copyFileSync(at("../LICENSE"), at("LICENSE")); // npm only packs a licence that sits next to package.json
 
+// npm shows the repo's README. Its relative links need full addresses there.
+const repo = "ashutoshswamy/botkin";
+writeFileSync(at("README.md"), readFileSync(at("../README.md"), "utf8")
+  .replace(/!\[([^\]]*)\]\((?!https?:)([^)]+)\)/g, `![$1](https://raw.githubusercontent.com/${repo}/main/$2)`)
+  .replace(/\]\((?!https?:|#)([^)]+)\)/g, `](https://github.com/${repo}/blob/main/$1)`));
+
 // images/<state>/<name>.svg
 const { bots, states, toSvg } = await import("./dist/index.js");
 for (const state of states) {

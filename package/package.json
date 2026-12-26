@@ -1,9 +1,12 @@
 {
   "name": "botkin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Animated bot avatars for React. 250 characters that idle, listen, think and speak, in 3D or flat.",
   "keywords": ["react", "avatar", "bot", "chatbot", "ai", "agent", "mascot", "animation", "threejs", "svg"],
   "license": "MIT",
+  "homepage": "https://botkin.ashutoshswamy.in",
+  "repository": { "type": "git", "url": "git+https://github.com/ashutoshswamy/botkin.git", "directory": "package" },
+  "bugs": "https://github.com/ashutoshswamy/botkin/issues",
   "type": "module",
   "sideEffects": false,
   "files": ["dist", "images"],
